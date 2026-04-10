@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>NutriMind AI</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <div class="user-profile">
+        <div class="avatar"><img src="https://ui-avatars.com/api/?name=User&background=22d3ee&color=fff" alt="User"></div>
+        <div class="greeting">
+          <span class="greeting-time" id="greeting-time">Good Morning,</span>
+          <h1 class="greeting-name">Alex</h1>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="icon-button"><i class='bx bx-bell'></i><span class="notification-dot"></span></button>
+      </div>
+    </header>
+
+    <main class="app-content">
+      <!-- HOME VIEW -->
+      <section id="view-home" class="view active">
+        <!-- New Emotion/Mood Check-in -->
+        <div class="card mood-card" id="mood-checkin">
+          <div class="mood-header">
+            <h3>How are you feeling right now?</h3>
+          </div>
+          <div class="mood-options">
+            <button class="mood-btn" data-mood="stress"><i class='bx bx-tired'></i> Stressed</button>
+            <button class="mood-btn" data-mood="bored"><i class='bx bx-meh-blank'></i> Bored</button>
+            <button class="mood-btn" data-mood="sad"><i class='bx bx-sad'></i> Sad</button>
+            <button class="mood-btn active" data-mood="happy"><i class='bx bx-smile'></i> Great</button>
+          </div>
+          <div class="mood-suggestion hidden" id="mood-suggestion">
+            <p><i class='bx bx-bulb' style="color: var(--accent-yellow)"></i> <strong>Suggestion:</strong> <span id="mood-text">Craving comfort? Try dark chocolate with almonds instead of ice cream. It boosts serotonin!</span></p>
+          </div>
+        </div>
+
+        <div class="card daily-summary">
+          <h2>Daily Insights</h2>
+          <div class="macros-container">
+            <div class="macro-item">
+              <svg viewBox="0 0 36 36" class="circular-chart calories">
+                <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                <path class="circle" stroke-dasharray="65, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+              </svg>
+              <div class="macro-text">
+                <span class="value">1450</span>
+                <span class="label">kcal</span>
+              </div>
+            </div>
+            <div class="macro-details">
+              <div class="detail"><span class="dot protein"></span> Protein: 85g / 120g</div>
+              <div class="detail"><span class="dot carbs"></span> Carbs: 150g / 200g</div>
+              <div class="detail"><span class="dot fats"></span> Fats: 40g / 65g</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- NEW Deficiency Detector -->
+        <div class="deficiency-alert card warning-border">
+          <div class="deficiency-icon"><i class='bx bx-error-alt'></i></div>
+          <div class="deficiency-info" style="width: 100%;">
+            <h4>Iron Deficiency Detected</h4>
+            <p>Based on your 3-day logs, your iron intake is 40% below target.</p>
+            
+            <div style="margin-top: 12px; background: rgba(0,0,0,0.25); padding: 12px; border-radius: 12px; border: 1px solid rgba(251, 191, 36, 0.2);">
+              <p style="margin-bottom: 8px; font-weight: 600; color: #fff;">🥗 Iron-Rich Food Suggestions</p>
+              <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px;">
+                <span style="background: rgba(255,255,255,0.1); padding: 4px 10px; border-radius: 20px; font-size: 0.75rem;">🥬 Spinach</span>
+                <span style="background: rgba(255,255,255,0.1); padding: 4px 10px; border-radius: 20px; font-size: 0.75rem;">🍲 Lentils</span>
+                <span style="background: rgba(255,255,255,0.1); padding: 4px 10px; border-radius: 20px; font-size: 0.75rem;">🍠 Beetroot</span>
+                <span style="background: rgba(255,255,255,0.1); padding: 4px 10px; border-radius: 20px; font-size: 0.75rem;">🍬 Dates</span>
+              </div>
+              <div style="background: rgba(52, 211, 153, 0.1); border-left: 3px solid var(--accent-green); padding: 8px 10px; border-radius: 4px;">
+                <p style="color: var(--accent-green); font-size: 0.75rem; font-weight: 600; margin-bottom: 2px;">⚡ Better Absorption Mix:</p>
+                <p style="color: #cbd5e1; font-size: 0.75rem;">Pair <strong>Iron + Vitamin C</strong> (e.g., spinach + lemon juice)</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="morning-routine-section mt-4" style="margin-bottom: 20px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+            <h3 class="section-title" style="margin: 0;">Morning Routine Recipes</h3>
+            <span class="badge ai-badge" style="background: linear-gradient(90deg, #3b82f6, #06b6d4);">Personalized</span>
+          </div>
+
+          <div class="recipes-scroll-container">
+            <!-- Iron Deficiency -->
+            <div class="recipe-card iron">
+              <div class="recipe-goal">🩸 Iron Deficiency</div>
+              <h4 style="margin: 8px 0; font-size: 0.9rem;">Spinach & Moong Dal Chilla</h4>
+              <p class="ingredients"><strong>Ingredients:</strong> Spinach, moong dal, spices, lemon juice</p>
+              <div class="benefit"><i class='bx bxs-zap' style="color: var(--accent-yellow)"></i> Lemon boosts Iron absorption</div>
+            </div>
+            <div class="recipe-card iron">
+              <div class="recipe-goal">🩸 Iron Deficiency</div>
+              <h4 style="margin: 8px 0; font-size: 0.9rem;">Beetroot & Pom Smoothie</h4>
+              <p class="ingredients"><strong>Ingredients:</strong> Beetroot, pomegranate, apple, water</p>
+              <div class="benefit"><i class='bx bx-trending-up' style="color: var(--accent-cyan)"></i> Improves hemoglobin</div>
+            </div>
+
+            <!-- Fat Loss -->
+            <div class="recipe-card fat-loss">
+              <div class="recipe-goal">🔥 Fat Loss</div>
+              <h4 style="margin: 8px 0; font-size: 0.9rem;">Oats with Fruits & Nuts</h4>
+              <p class="ingredients"><strong>Ingredients:</strong> Oats, apple/banana, almonds</p>
+              <div class="benefit"><i class='bx bx-shield-quarter' style="color: var(--accent-green)"></i> Keeps you full longer</div>
+            </div>
+
+            <!-- Balanced -->
+            <div class="recipe-card balanced">
+              <div class="recipe-goal">⚖️ Balanced Diet</div>
+              <h4 style="margin: 8px 0; font-size: 0.9rem;">Whole Wheat Pancakes</h4>
+              <p class="ingredients"><strong>Ingredients:</strong> Whole wheat pancakes, honey</p>
+              <div class="benefit"><i class='bx bx-check-circle' style="color: var(--accent-cyan)"></i> Balanced carbs & energy</div>
+            </div>
+            <div class="recipe-card balanced">
+              <div class="recipe-goal">⚖️ Balanced Diet</div>
+              <h4 style="margin: 8px 0; font-size: 0.9rem;">Banana Milkshake</h4>
+              <p class="ingredients"><strong>Ingredients:</strong> Banana, milk (No sugar)</p>
+              <div class="benefit"><i class='bx bx-run' style="color: var(--accent-yellow)"></i> Instant energy for active life</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCANNER VIEW -->
+      <section id="view-scanner" class="view">
+        <div class="scanner-container">
+          <div class="camera-viewfinder" id="camera-viewfinder">
+            <div class="scan-frame">
+              <div class="scan-animation" id="scan-animation"></div>
+            </div>
+            <p class="scan-instruction" id="scan-instruction">Point camera at your food</p>
+          </div>
+          <div class="scanner-actions">
+            <button class="icon-button large"><i class='bx bx-image-add'></i></button>
+            <button id="capture-btn" class="capture-button"><div class="inner-circle" id="capture-inner"></div></button>
+            <button class="icon-button large"><i class='bx bx-bulb'></i></button>
+          </div>
+          <div id="scan-results" class="card scan-results hidden">
+             <!-- Results injected by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- PLAN VIEW (With transformation simulator) -->
+      <section id="view-plan" class="view">
+        <h2 class="view-title">Diet & Progress</h2>
+        
+        <!-- NEW Body Transformation Simulator -->
+        <div class="card simulator-card">
+          <div class="simulator-header">
+            <h3>Transformation Simulator</h3>
+            <span class="badge ai-badge">AI Predicted</span>
+          </div>
+          <p class="simulator-desc">If you follow this diet & routine for 30 days...</p>
+          
+          <div class="timeline-visual">
+            <div class="timeline-point">
+              <div class="avatar-small current-shape"><i class='bx bx-body'></i></div>
+              <span>Day 1<br>(75kg)</span>
+            </div>
+            <div class="timeline-track">
+              <div class="track-fill" style="width: 60%"></div>
+            </div>
+            <div class="timeline-point future">
+              <div class="avatar-small future-shape"><i class='bx bx-body'></i></div>
+              <span class="highlight-cyan">Day 30<br>(72kg)</span>
+            </div>
+          </div>
+          <p class="simulator-result">-3kg Body Fat predicted. Consistency is key!</p>
+        </div>
+
+        <div class="date-selector">
+          <span class="date-item">Tue 9</span>
+          <span class="date-item active">Wed 10</span>
+          <span class="date-item">Thu 11</span>
+        </div>
+        
+        <div class="meal-plan">
+          <div class="meal-card completed">
+            <div class="meal-header">
+              <h4>Breakfast</h4>
+              <span>350 kcal</span>
+            </div>
+            <p>Oatmeal with Berries & Almonds</p>
+            <i class='bx bx-check-circle'></i>
+          </div>
+          
+          <div class="meal-card current">
+            <div class="meal-header">
+              <h4>Lunch <span class="badge">Suggested</span></h4>
+              <span>520 kcal</span>
+            </div>
+            <p>Grilled Chicken Quinoa Bowl</p>
+            <div class="meal-actions">
+              <button class="btn-outline">Swap Element</button>
+              <button class="btn-primary" onclick="this.closest('.meal-card').classList.add('completed')">Log Meal</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- REPORTS & COMMUNITY VIEW -->
+      <section id="view-community" class="view">
+        <h2 class="view-title">Insights & Social</h2>
+        
+        <!-- NEW Weekly Health Report -->
+        <div class="card report-card">
+          <div class="report-header">
+            <h3>Weekly Health Report</h3>
+            <button class="icon-button small"><i class='bx bx-download' ></i></button>
+          </div>
+          
+          <div class="report-stats">
+            <div class="stat-box neutral">
+              <span class="stat-num">82%</span>
+              <span class="stat-label">Goal Adherence</span>
+            </div>
+            <div class="stat-box negative">
+              <span class="stat-num">3x</span>
+              <span class="stat-label">Junk Food Freq.</span>
+            </div>
+          </div>
+
+          <div class="chart-container">
+            <div class="chart-bars">
+              <!-- CSS Mock Chart -->
+              <div class="bar-group"><div class="bar protein" style="height: 60%"></div><div class="bar junk" style="height: 20%"></div><span>M</span></div>
+              <div class="bar-group"><div class="bar protein" style="height: 80%"></div><div class="bar junk" style="height: 10%"></div><span>T</span></div>
+              <div class="bar-group"><div class="bar protein" style="height: 40%"></div><div class="bar junk" style="height: 50%"></div><span>W</span></div>
+              <div class="bar-group"><div class="bar protein" style="height: 90%"></div><div class="bar junk" style="height: 5%"></div><span>T</span></div>
+              <div class="bar-group"><div class="bar protein" style="height: 85%"></div><div class="bar junk" style="height: 10%"></div><span>F</span></div>
+            </div>
+            <div class="chart-legend">
+              <span><span class="dot protein"></span> Healthy</span>
+              <span><span class="dot junk"></span> Junk Food</span>
+            </div>
+          </div>
+          <div class="gap-warning">
+            <i class='bx bx-info-circle'></i> 
+            <span><strong>Nutritional Gap:</strong> Missing Omega-3. Recommend adding Salmon to tomorrow's lunch.</span>
+          </div>
+        </div>
+
+        <h3 class="section-title mt-4">Social Leaderboard</h3>
+        <div class="leaderboard list-container">
+          <div class="list-item">
+             <span class="rank gold">1</span>
+             <img src="https://ui-avatars.com/api/?name=Sam&background=random" class="avatar-small">
+             <span class="name">Sam (Friend)</span>
+             <span class="score">8,500 pts</span>
+          </div>
+          <div class="list-item active-user">
+             <span class="rank">2</span>
+             <img src="https://ui-avatars.com/api/?name=Alex&background=22d3ee" class="avatar-small">
+             <span class="name">You</span>
+             <span class="score">7,200 pts</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <nav class="bottom-nav">
+      <a href="#" class="nav-item active" data-target="view-home">
+        <i class='bx bx-home-alt'></i>
+        <span>Home</span>
+      </a>
+      <a href="#" class="nav-item" data-target="view-scanner">
+        <div class="scan-nav-button"><i class='bx bx-scan'></i></div>
+      </a>
+      <a href="#" class="nav-item" data-target="view-plan">
+        <i class='bx bx-calendar-event' ></i>
+        <span>Diet&Sim</span>
+      </a>
+      <a href="#" class="nav-item" data-target="view-community">
+        <i class='bx bx-pie-chart-alt-2' ></i>
+        <span>Reports</span>
+      </a>
+    </nav>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
